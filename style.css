@@ -1,0 +1,1215 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #f6f8f7;
+    --surface: #ffffff;
+    --surface-soft: #f2f6f4;
+    --border: #e3e9e6;
+    --text: #14211b;
+    --muted: #64746c;
+    --primary: #1b6b43;
+    --primary-hover: #155635;
+    --primary-soft: #e7f3ec;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(16, 36, 26, 0.04);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* App Shell & Sidebar */
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 1.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.brand-title {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--text);
+    line-height: 1.2;
+}
+
+.brand-sub {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.nav-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding: 0 0.75rem;
+    margin-bottom: -0.75rem;
+}
+
+.nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #3d4d45;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-item:hover {
+    background: var(--surface-soft);
+    color: var(--text);
+}
+
+.nav-item.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.nav-icon {
+    font-size: 1rem;
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar-card {
+    margin-top: auto;
+    background: var(--primary-soft);
+    border: 1px solid #d2e7db;
+    border-radius: 12px;
+    padding: 1rem;
+    font-size: 0.82rem;
+}
+
+.sidebar-card-icon {
+    color: var(--primary);
+    font-size: 1rem;
+    margin-bottom: 0.35rem;
+}
+
+.sidebar-card strong {
+    display: block;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+}
+
+.sidebar-card p {
+    color: #465c51;
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+
+.sidebar-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #16a34a;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* Main Area & Topbar */
+.main-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar-kicker {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+}
+
+.topbar-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.content {
+    padding: 1.75rem 2rem 3rem;
+    max-width: 1320px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Typography & Page Header */
+.eyebrow, .kicker, .section-kicker, .page-kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+}
+
+h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    line-height: 1.25;
+}
+
+h2 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+h3 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.muted, .subtitle, .help-text, .field-hint, .card-sub {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.page-header, .hero-row, .section-head, .hero-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn, .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.6rem 1.15rem;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+}
+
+.btn-primary, .button:not(.secondary):not(.danger) {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover, .button:not(.secondary):not(.danger):hover {
+    background: var(--primary-hover);
+}
+
+.btn-secondary, .button.secondary {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.btn-secondary:hover, .button.secondary:hover {
+    background: var(--surface-soft);
+}
+
+.btn-danger, .button.danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.button-row, .form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+}
+
+/* Banner / Notice Box */
+.notice-banner, .info-banner, .callout, .prototype-banner {
+    background: var(--primary-soft);
+    border: 1px solid #d2e7db;
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+}
+
+.notice-banner strong, .info-banner strong, .callout strong, .prototype-banner strong {
+    display: block;
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 0.92rem;
+}
+
+.notice-banner p, .info-banner p, .callout p, .prototype-banner p {
+    font-size: 0.86rem;
+    color: #3a5246;
+    margin-top: 0.15rem;
+}
+
+/* 4-Column KPI Grid (Dashboard & Reports) */
+.kpi-grid, .stats-grid, .metrics-grid, .metric-grid, .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+.card, .kpi-card, .panel, .metric-card, .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.35rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.25rem;
+}
+
+.kpi-grid > *, .stats-grid > *, .metrics-grid > *, .metric-grid > *, .summary-grid > * {
+    margin-bottom: 0;
+}
+
+.kpi-top, .metric-top, .stat-top, .stat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+}
+
+.kpi-label, .metric-label, .stat-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.kpi-icon, .metric-icon, .stat-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.kpi-value, .metric-value, .stat-value {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.kpi-value small, .metric-value small, .stat-value small {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.kpi-sub, .metric-sub, .stat-sub, .stat-foot {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.35rem;
+}
+
+/* Two-Column Layouts (Dashboard, Add Batch, AI Analysis, Batch Detail) */
+.grid-2, .dashboard-grid, .two-col, .split-grid, .detail-grid, .form-layout, .analysis-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+    align-items: start;
+}
+
+.analysis-grid {
+    grid-template-columns: 1fr 1fr;
+}
+
+.grid-2 > *, .dashboard-grid > *, .two-col > *, .split-grid > *, .detail-grid > *, .form-layout > *, .analysis-grid > * {
+    margin-bottom: 0;
+}
+
+.side-stack, .helper-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.side-stack > *, .helper-stack > * {
+    margin-bottom: 0;
+}
+
+.card-header, .panel-header, .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.pill, .badge {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: var(--primary-soft);
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Quick Actions List (Dashboard) */
+.action-list, .quick-list, .quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.action-item, .quick-item, .quick-link, .action-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--surface);
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.action-item:hover, .quick-item:hover, .quick-link:hover, .action-row:hover {
+    background: var(--surface-soft);
+    border-color: #cbd7d1;
+}
+
+.action-item strong, .quick-item strong, .quick-link strong, .action-row strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.action-item span, .quick-item span, .quick-link span, .action-row span {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.action-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Breakdown & Key-Value Rows (Batch Detail & AI Probabilities) */
+.breakdown-list, .kv-list, .summary-list, .detail-list, .metric-rows {
+    display: flex;
+    flex-direction: column;
+}
+
+.breakdown-row, .kv-row, .summary-row, .detail-row, .metric-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+}
+
+.breakdown-row:last-child, .kv-row:last-child, .summary-row:last-child, .detail-row:last-child, .metric-row:last-child {
+    border-bottom: none;
+}
+
+.breakdown-row strong, .kv-row strong, .summary-row strong, .detail-row strong, .metric-row strong {
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* Forms (Add New Batch & AI Upload) */
+.form-section, .step-block {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.form-section:first-of-type, .step-block:first-of-type {
+    padding-top: 0;
+}
+
+.form-section:last-of-type, .step-block:last-of-type {
+    border-bottom: none;
+}
+
+.step-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+}
+
+.step-badge, .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.form-grid, .field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 0.85rem;
+}
+
+.form-group, .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.form-group.full, .field.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label, .field label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="file"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--text);
+    background: var(--surface);
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(27, 107, 67, 0.12);
+}
+
+.upload-box, .dropzone, .upload-area {
+    border: 1.5px dashed #cbd7d1;
+    border-radius: 12px;
+    padding: 1.5rem 1.25rem;
+    background: var(--surface-soft);
+    margin-top: 0.65rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.upload-box input[type="file"], .dropzone input[type="file"], .upload-area input[type="file"] {
+    max-width: 320px;
+    background: var(--surface);
+}
+
+/* AI Grading Result & Probability Bars */
+.result-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.grade-pill {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #991b1b;
+    margin-bottom: 0.35rem;
+}
+
+.grade-pill.grade1 {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.grade-pill.grade2 {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.prob-row {
+    margin-bottom: 0.65rem;
+}
+
+.prob-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.prob-track {
+    width: 100%;
+    height: 8px;
+    background: var(--surface-soft);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.prob-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 999px;
+}
+
+/* Constrain All Uploaded Batch & AI Sample Images */
+.result-top img,
+.sample-thumb {
+    width: 110px !important;
+    height: 110px !important;
+    max-width: 110px !important;
+    max-height: 110px !important;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.batch-image,
+.sample-preview,
+.preview-image,
+.detail-image,
+.card img {
+    width: 100%;
+    max-width: 320px;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-top: 0.65rem;
+}
+
+table img {
+    width: 48px !important;
+    height: 48px !important;
+    max-width: 48px !important;
+    max-height: 48px !important;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 0;
+}
+
+/* Tables & Links */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+th {
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-soft);
+}
+
+td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: middle;
+}
+
+td small {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+td a, .card-header a, .card-head a, .back-link {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+td a:hover, .card-header a:hover, .card-head a:hover, .back-link:hover {
+    text-decoration: underline;
+}
+
+/* Helper List Bullets */
+.helper-list {
+    padding-left: 1.15rem;
+    margin-top: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.84rem;
+    color: var(--muted);
+}
+
+/* Flash Messages */
+.flash-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+}
+
+.flash {
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.flash.success {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid #c3e2d0;
+}
+
+.flash.error {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border: 1px solid #fecaca;
+}
+
+@media (max-width: 1024px) {
+    .kpi-grid, .stats-grid, .metrics-grid, .metric-grid, .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .grid-2, .dashboard-grid, .two-col, .split-grid, .detail-grid, .form-layout, .analysis-grid, .form-grid, .field-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* =========================================================
+   FIX 1: Quick Actions Vertical Cards (Matches Screenshot 2)
+   ========================================================= */
+.card .action-list a,
+.card .quick-list a,
+.card .quick-actions a,
+.action-list > a,
+.quick-list > a,
+.quick-actions > a,
+a.action-card,
+a.quick-action {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.9rem !important;
+    width: 100% !important;
+    padding: 0.9rem 1.05rem !important;
+    margin-bottom: 0.65rem !important;
+    background: #ffffff !important;
+    border: 1px solid #e3e9e6 !important;
+    border-radius: 12px !important;
+    text-decoration: none !important;
+    color: #14211b !important;
+    transition: background 0.15s ease, border-color 0.15s ease !important;
+}
+
+.card .action-list a:last-child,
+.card .quick-list a:last-child,
+.card .quick-actions a:last-child,
+.action-list > a:last-child,
+.quick-list > a:last-child,
+.quick-actions > a:last-child {
+    margin-bottom: 0 !important;
+}
+
+.card .action-list a:hover,
+.card .quick-list a:hover,
+.card .quick-actions a:hover,
+.action-list > a:hover,
+.quick-list > a:hover,
+.quick-actions > a:hover {
+    background: #f2f6f4 !important;
+    border-color: #cbd7d1 !important;
+}
+
+.action-list a strong,
+.quick-list a strong,
+.quick-actions a strong {
+    display: block !important;
+    font-size: 0.92rem !important;
+    font-weight: 700 !important;
+    color: #14211b !important;
+}
+
+.action-list a span,
+.quick-list a span,
+.quick-actions a span,
+.action-list a small,
+.quick-list a small {
+    font-size: 0.8rem !important;
+    color: #64746c !important;
+    text-decoration: none !important;
+}
+
+/* =========================================================
+   FIX 2: Add New Batch Page (Matches Screenshots 4 & 5)
+   ========================================================= */
+.form-layout > div:last-child > div,
+.two-col > div:last-child > div,
+.split-grid > div:last-child > div,
+.helper-card,
+.note-card {
+    background: #ffffff;
+    border: 1px solid #e3e9e6;
+    border-radius: 14px;
+    padding: 1.35rem;
+    box-shadow: 0 2px 10px rgba(16, 36, 26, 0.04);
+    margin-bottom: 1.15rem;
+}
+
+.form-layout > div:last-child > div:last-child,
+.two-col > div:last-child > div:last-child,
+.split-grid > div:last-child > div:last-child {
+    background: #f2f6f4;
+    border-color: #d8e5de;
+}
+
+.form-layout ul,
+.helper-card ul,
+.note-card ul {
+    padding-left: 1.2rem;
+    margin-top: 0.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.84rem;
+    color: #64746c;
+}
+
+/* Numbered 01 / 02 / 03 Green Badges */
+.step-number,
+.section-number,
+.step-tag {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 8px !important;
+    background: #e7f3ec !important;
+    color: #1b6b43 !important;
+    font-size: 0.78rem !important;
+    font-weight: 800 !important;
+    flex-shrink: 0 !important;
+}
+
+/* Upload Dropzone Icon & Box */
+.upload-icon,
+.drop-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e7f3ec;
+    color: #1b6b43;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 0.35rem;
+}
+
+/* 4-Column KPI Row on Dashboard & Reports */
+.kpi-row,
+.cards-row,
+.top-metrics {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 1.1rem !important;
+    margin-bottom: 1.5rem !important;
+}
+
+@media (max-width: 1024px) {
+    .kpi-row,
+    .cards-row,
+    .top-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+/* =========================================================
+   FIX: Interpretation Soft Green Box + 4-Column KPI Row
+   ========================================================= */
+.content > div:nth-child(2):not([class*="grid"]):not([class*="card"]):not([class*="panel"]),
+.note-box,
+.alert-box,
+.banner-box,
+.info-box,
+.disclaimer-box,
+.interpretation-box,
+div[class*="banner"],
+div[class*="notice"],
+div[class*="callout"],
+div[class*="note-"] {
+    background: #eef6f1 !important;
+    border: 1px solid #d3e6db !important;
+    border-radius: 14px !important;
+    padding: 1rem 1.25rem !important;
+    margin-bottom: 1.5rem !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 0.75rem !important;
+}
+
+div[class*="banner"] strong,
+div[class*="notice"] strong,
+div[class*="callout"] strong,
+.note-box strong,
+.alert-box strong,
+.banner-box strong,
+.info-box strong,
+.disclaimer-box strong {
+    color: #1b6b43 !important;
+    font-weight: 700 !important;
+    font-size: 0.92rem !important;
+    display: block !important;
+}
+
+div[class*="banner"] p,
+div[class*="notice"] p,
+div[class*="callout"] p,
+.note-box p,
+.alert-box p,
+.banner-box p,
+.info-box p,
+.disclaimer-box p {
+    color: #465c51 !important;
+    font-size: 0.86rem !important;
+    margin-top: 0.15rem !important;
+}
+
+/* Force 4-Column KPI Cards Row on Dashboard, Reports & Batch Detail */
+div[class*="kpi"],
+div[class*="stat"],
+div[class*="metric"] {
+    box-sizing: border-box;
+}
+
+.content > div:has(> div:nth-child(4):last-child) {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 1.1rem !important;
+    margin-bottom: 1.5rem !important;
+}
+
+.content > div:has(> div:nth-child(3):last-child) {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 1.1rem !important;
+    margin-bottom: 1.5rem !important;
+}
+
+@media (max-width: 1024px) {
+    .content > div:has(> div:nth-child(4):last-child),
+    .content > div:has(> div:nth-child(3):last-child) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+/* =========================================================
+   EXACT MATCH: Quick Actions Inner Layout (Image 2)
+   ========================================================= */
+.action-list > a,
+.quick-list > a,
+.quick-actions > a,
+.action-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0.9rem !important;
+    text-align: left !important;
+}
+
+/* Left green square icon badge inside Quick Actions */
+.action-list > a > span:first-child,
+.quick-list > a > span:first-child,
+.quick-actions > a > span:first-child,
+.action-icon {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 9px !important;
+    background: #e7f3ec !important;
+    color: #1b6b43 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 0.95rem !important;
+    flex-shrink: 0 !important;
+}
+
+/* Middle title + subtitle stacked vertically on the left */
+.action-list > a > div,
+.quick-list > a > div,
+.quick-actions > a > div {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: 0.1rem !important;
+}
+
+/* Right arrow pinned to the far right */
+.action-list > a > span:last-child,
+.quick-list > a > span:last-child,
+.quick-actions > a > span:last-child {
+    margin-left: auto !important;
+    color: #64746c !important;
+    font-size: 0.95rem !important;
+    flex-shrink: 0 !important;
+}
+
+/* =========================================================
+   EXACT MATCH: Add New Batch Right Sidebar Cards (Image 4)
+   ========================================================= */
+form + aside,
+form + div,
+.form-layout > aside,
+.form-layout > div:last-child,
+.two-col > aside,
+.two-col > div:last-child {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.15rem !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+/* First card: "How the estimate works" (White card) */
+form + aside > *:first-child,
+form + div > *:first-child,
+.form-layout > aside > *:first-child,
+.form-layout > div:last-child > *:first-child,
+.two-col > aside > *:first-child,
+.two-col > div:last-child > *:first-child {
+    background: #ffffff !important;
+    border: 1px solid #e3e9e6 !important;
+    border-radius: 14px !important;
+    padding: 1.35rem !important;
+    box-shadow: 0 2px 10px rgba(16, 36, 26, 0.04) !important;
+}
+
+/* Green sparkle icon inside "How the estimate works" */
+form + aside > *:first-child > span:first-child,
+form + div > *:first-child > span:first-child,
+.form-layout > aside > *:first-child > span:first-child,
+.form-layout > div:last-child > *:first-child > span:first-child {
+    color: #1b6b43 !important;
+    font-size: 1.05rem !important;
+    display: inline-block !important;
+    margin-bottom: 0.35rem !important;
+}
+
+/* Second card: "Research note" (Soft green tinted card) */
+form + aside > *:last-child,
+form + div > *:last-child,
+.form-layout > aside > *:last-child,
+.form-layout > div:last-child > *:last-child,
+.two-col > aside > *:last-child,
+.two-col > div:last-child > *:last-child {
+    background: #eef6f1 !important;
+    border: 1px solid #d3e6db !important;
+    border-radius: 14px !important;
+    padding: 1.35rem !important;
+    box-shadow: none !important;
+}
+/* =========================================================
+   Clean Quick Actions Card Styling (Matches Original UI)
+   ========================================================= */
+.qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.qa-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.9rem !important;
+    padding: 0.85rem 1rem !important;
+    background: #ffffff !important;
+    border: 1px solid #e3e9e6 !important;
+    border-radius: 12px !important;
+    text-decoration: none !important;
+    color: #14211b !important;
+    transition: background 0.15s ease, border-color 0.15s ease !important;
+}
+
+.qa-item:hover {
+    background: #f2f6f4 !important;
+    border-color: #cbd7d1 !important;
+}
+
+.qa-icon {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 9px !important;
+    background: #e7f3ec !important;
+    color: #1b6b43 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 0.95rem !important;
+    flex-shrink: 0 !important;
+}
+
+.qa-text {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: 0.12rem !important;
+}
+
+.qa-text strong {
+    display: block !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    color: #14211b !important;
+    line-height: 1.25 !important;
+}
+
+.qa-text small {
+    display: block !important;
+    font-size: 0.78rem !important;
+    color: #64746c !important;
+    line-height: 1.3 !important;
+}
+
+.qa-arrow {
+    color: #64746c !important;
+    font-size: 0.95rem !important;
+    flex-shrink: 0 !important;
+}

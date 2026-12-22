@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Reports & Analytics | NutriYield AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <div class="eyebrow">INSIGHTS</div>
+        <h1>Reports &amp; analytics</h1>
+        <p class="muted">Summary of all saved processing batch records and indicative commercial valuation.</p>
+    </div>
+    <div>
+        <a class="btn btn-primary" href="{{ url_for('export_csv') }}">&#8681; Export CSV</a>
+    </div>
+</div>
+
+<div class="notice-banner">
+    <div style="color:#1b6b43; font-size:1.1rem; line-height:1.2;">&#9432;</div>
+    <div>
+        <strong>Interpretation</strong>
+        <p>These totals summarize assumption-based yield estimates and indicative market rates (₹110/kg whole kernels, ₹65/kg broken kernels).</p>
+    </div>
+</div>
+
+{% set ns = namespace(total_val=0) %}
+{% for b in batches %}
+    {% set ns.total_val = ns.total_val + (b.whole_kernels * 110.0) + (b.broken_kernels * 65.0) %}
+{% endfor %}
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Batches recorded</span>
+            <span class="kpi-icon">&#9776;</span>
+        </div>
+        <div class="kpi-value">{{ summary.count }}</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Total input</span>
+            <span class="kpi-icon" style="background:#e8effd; color:#2b59c3;">&#9673;</span>
+        </div>
+        <div class="kpi-value">{{ "%.1f"|format(summary.input_total) }} <small>kg</small></div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Whole kernels</span>
+            <span class="kpi-icon" style="background:#f3e8ff; color:#7e22ce;">&#9671;</span>
+        </div>
+        <div class="kpi-value">{{ "%.1f"|format(summary.whole_total) }} <small>kg</small></div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Est. batch value</span>
+            <span class="kpi-icon" style="background:#fef3e2; color:#c26d18;">&#8377;</span>
+        </div>
+        <div class="kpi-value">&#8377;{{ "{:,.0f}".format(ns.total_val) }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h2>Batch summary</h2>
+            <p class="muted">Output totals and estimated commercial value by batch</p>
+        </div>
+        <span class="pill">AVG RECOVERY: {{ "%.1f"|format(summary.avg_recovery) }}%</span>
+    </div>
+
+    {% if batches %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>BATCH</th>
+                        <th>INPUT</th>
+                        <th>WHOLE KERNELS</th>
+                        <th>BROKEN KERNELS</th>
+                        <th>SHELLS</th>
+                        <th>RESIDUAL</th>
+                        <th>EST. VALUE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in batches %}
+                    {% set row_val = (b.whole_kernels * 110.0) + (b.broken_kernels * 65.0) %}
+                    <tr>
+                        <td><a href="{{ url_for('batch_detail', batch_id=b.id) }}">{{ b.batch_name }}</a></td>
+                        <td>{{ "%.1f"|format(b.input_weight) }} kg</td>
+                        <td>{{ "%.1f"|format(b.whole_kernels) }} kg</td>
+                        <td>{{ "%.1f"|format(b.broken_kernels) }} kg</td>
+                        <td>{{ "%.1f"|format(b.shells) }} kg</td>
+                        <td>{{ "%.1f"|format(b.residual) }} kg</td>
+                        <td><strong>&#8377;{{ "{:,.0f}".format(row_val) }}</strong></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="muted">No batches recorded yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

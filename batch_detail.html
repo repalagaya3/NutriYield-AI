@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Batch Details | NutriYield AI{% endblock %}
+{% block content %}
+<div class="page-heading split-heading"><div><div class="eyebrow">BATCH #NY-{{ "%04d"|format(batch.id) }}</div><h1>{{ batch.batch_name }}</h1><p class="muted">{{ batch.variety }} variety · Created {{ batch.created_at }}</p></div><a class="button secondary" href="{{ url_for('batch_history') }}">← Back to history</a></div>
+<div class="notice"><span>ⓘ</span><div><strong>Prototype estimate, not AI inference</strong><p>These outputs are calculated from the assumptions saved with this batch. They have not been validated against actual mill measurements.</p></div></div>
+<div class="stat-grid three">
+<div class="stat-card"><div class="stat-top"><span>Raw input</span><span class="stat-icon blue">◉</span></div><div class="stat-value">{{ "%.2f"|format(batch.input_weight) }} <small>kg</small></div></div>
+<div class="stat-card"><div class="stat-top"><span>Kernel recovery</span><span class="stat-icon green">↗</span></div><div class="stat-value">{{ "%.2f"|format(batch.recovery) }}<small>%</small></div></div>
+<div class="stat-card"><div class="stat-top"><span>Total kernels</span><span class="stat-icon purple">◇</span></div><div class="stat-value">{{ "%.2f"|format(batch.whole_kernels + batch.broken_kernels) }} <small>kg</small></div></div>
+</div>
+<div class="content-grid">
+<div class="panel"><div class="panel-heading"><div><h2>Estimated output breakdown</h2><p>Mass balance for this batch</p></div></div>
+<div class="result-list">
+<div><span><i class="legend-dot whole"></i>Whole kernels</span><strong>{{ "%.2f"|format(batch.whole_kernels) }} kg</strong></div>
+<div><span><i class="legend-dot broken"></i>Broken kernels</span><strong>{{ "%.2f"|format(batch.broken_kernels) }} kg</strong></div>
+<div><span><i class="legend-dot shells"></i>Shells</span><strong>{{ "%.2f"|format(batch.shells) }} kg</strong></div>
+<div><span><i class="legend-dot residual"></i>Other material / residual</span><strong>{{ "%.2f"|format(batch.residual) }} kg</strong></div>
+</div><div class="total-line"><span>Total accounted mass</span><strong>{{ "%.2f"|format(batch.whole_kernels + batch.broken_kernels + batch.shells + batch.residual) }} kg</strong></div>
+</div>
+<div class="panel"><div class="panel-heading"><div><h2>Batch assumptions</h2><p>Values entered by the user</p></div></div>
+<div class="detail-list"><div><span>Moisture</span><strong>{{ batch.moisture }}%</strong></div><div><span>Kernel recovery assumption</span><strong>{{ batch.shelling_rate }}%</strong></div><div><span>Broken share</span><strong>{{ batch.broken_share }}%</strong></div><div><span>Residual assumption</span><strong>{{ batch.residual_rate }}%</strong></div></div>
+{% if batch.image_filename %}<div class="image-preview"><strong>Uploaded kernel image</strong><img src="{{ url_for('static', filename='uploads/' + batch.image_filename) }}" alt="Uploaded groundnut sample"></div>{% else %}<p class="muted small-gap">No image was uploaded for this batch.</p>{% endif %}
+</div></div>
+<form method="POST" action="{{ url_for('delete_batch', batch_id=batch.id) }}" onsubmit="return confirm('Delete this batch record?')"><button class="button danger" type="submit">Delete batch</button></form>
+{% endblock %}
