@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NutriYield AI{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Guaranteed side-by-side shell & original sidebar styling */
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8faf9;
+            color: #111827;
+        }
+        .app-shell {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+        .sidebar {
+            width: 260px;
+            min-width: 260px;
+            background: #ffffff;
+            border-right: 1px solid #e5e7eb;
+            padding: 22px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding: 0 6px;
+        }
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #1b6b43;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .brand-name {
+            font-weight: 700;
+            font-size: 1.08rem;
+            color: #111827;
+            line-height: 1.2;
+        }
+        .brand-tag {
+            font-size: 0.64rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            color: #6b7280;
+            margin-top: 2px;
+            text-transform: uppercase;
+        }
+        .nav-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #9ca3af;
+            margin-bottom: 8px;
+            padding-left: 12px;
+            text-transform: uppercase;
+        }
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #374151;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .nav-item:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+        .nav-item.active {
+            background: #eaf4ee;
+            color: #1b6b43;
+            font-weight: 600;
+        }
+        .nav-icon {
+            width: 18px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+        .main {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .topbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .topbar-eyebrow {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #6b7280;
+            text-transform: uppercase;
+        }
+        .topbar-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #111827;
+            margin-top: 2px;
+        }
+        .main-content {
+            padding: 28px 32px;
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    {% if g.user %}
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div>
+                <div class="brand">
+                    <div class="brand-mark">N</div>
+                    <div>
+                        <div class="brand-name">NutriYield</div>
+                        <div class="brand-tag">AI PROCESSING INTELLIGENCE</div>
+                    </div>
+                </div>
+
+                <div class="nav-label">WORKSPACE</div>
+                <nav class="nav">
+                    <a href="{{ url_for('dashboard') }}" class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}">
+                        <span class="nav-icon">&#9638;</span>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="{{ url_for('new_batch') }}" class="nav-item {% if request.endpoint == 'new_batch' %}active{% endif %}">
+                        <span class="nav-icon">+</span>
+                        <span>Add new batch</span>
+                    </a>
+                    <a href="{{ url_for('batch_history') }}" class="nav-item {% if request.endpoint in ['batch_history', 'batch_detail'] %}active{% endif %}">
+                        <span class="nav-icon">&#9776;</span>
+                        <span>Batch history</span>
+                    </a>
+                    <a href="{{ url_for('reports') }}" class="nav-item {% if request.endpoint == 'reports' %}active{% endif %}">
+                        <span class="nav-icon">&#9636;</span>
+                        <span>Reports &amp; analytics</span>
+                    </a>
+                    <a href="{{ url_for('ai_analysis') }}" class="nav-item {% if request.endpoint == 'ai_analysis' %}active{% endif %}">
+                        <span class="nav-icon">&#129302;</span>
+                        <span>AI Image Analysis</span>
+                    </a>
+                    {% if g.user and g.user.is_admin %}
+                    <a href="{{ url_for('admin_panel') }}" class="nav-item {% if request.endpoint == 'admin_panel' %}active{% endif %}">
+                        <span class="nav-icon">&#9881;</span>
+                        <span>Admin console</span>
+                    </a>
+                    {% endif %}
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div style="background:#f3f8f5; border:1px solid #d9ebe0; border-radius:12px; padding:12px; font-size:0.78rem; color:#4b5563; line-height:1.45;">
+                    <div style="color:#1b6b43; font-size:0.9rem; margin-bottom:4px;">&#10022;</div>
+                    <strong style="display:block; color:#111827; font-size:0.82rem; margin-bottom:3px;">AI Model Integrated</strong>
+                    MobileNetV2 computer vision grading (92.86% test accuracy) is active alongside batch yield analytics.
+                </div>
+
+                <div class="user-box" style="margin-top:12px; padding-top:12px; border-top:1px solid #e5e7eb;">
+                    <div style="font-weight:600; font-size:0.86rem; color:#111827;">{{ g.user.full_name }}</div>
+                    <div style="font-size:0.76rem; color:#6b7280; margin-bottom:8px; word-break:break-all;">{{ g.user.email }}</div>
+                    <form method="POST" action="{{ url_for('logout') }}" style="margin:0;">
+                        <button type="submit" class="btn btn-secondary" style="width:100%; justify-content:center; padding:7px 12px; font-size:0.82rem;">
+                            Sign out
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <div>
+                    <div class="topbar-eyebrow">AGRICULTURE INTELLIGENCE</div>
+                    <div class="topbar-title">Groundnut processing workspace</div>
+                </div>
+                <div>
+                    <a href="{{ url_for('new_batch') }}" class="btn btn-soft">+ New batch</a>
+                </div>
+            </header>
+
+            <main class="main-content">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="flash flash-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+    {% else %}
+    <div class="auth-wrapper">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block auth_content %}{% endblock %}
+    </div>
+    {% endif %}
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

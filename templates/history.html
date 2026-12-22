@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Batch History | NutriYield AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <div class="eyebrow">BATCH MANAGEMENT</div>
+        <h1>Batch history</h1>
+        <p class="muted">All processing records saved in your workspace database.</p>
+    </div>
+    <div>
+        <a class="btn btn-primary" href="{{ url_for('new_batch') }}">+ Add batch</a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="form-grid" style="margin-top:0; margin-bottom:1.1rem;">
+        <div class="form-group">
+            <label for="batchSearch">Search batch name or code</label>
+            <input type="text" id="batchSearch" placeholder="e.g., Demo Batch 001 or NY-0008">
+        </div>
+        <div class="form-group">
+            <label for="varietyFilter">Filter by groundnut variety</label>
+            <select id="varietyFilter">
+                <option value="all">All varieties</option>
+                <option value="Spanish">Spanish</option>
+                <option value="Bold">Bold</option>
+                <option value="Virginia">Virginia</option>
+                <option value="Java">Java</option>
+            </select>
+        </div>
+    </div>
+
+    {% if batches %}
+        <div class="table-wrap">
+            <table id="historyTable">
+                <thead>
+                    <tr>
+                        <th>BATCH</th>
+                        <th>VARIETY</th>
+                        <th>INPUT WEIGHT</th>
+                        <th>WHOLE KERNELS</th>
+                        <th>BROKEN KERNELS</th>
+                        <th>RECOVERY</th>
+                        <th>EST. VALUE</th>
+                        <th>DATE</th>
+                        <th>DETAILS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in batches %}
+                    {% set row_val = (b.whole_kernels * 110.0) + (b.broken_kernels * 65.0) %}
+                    <tr data-variety="{{ b.variety }}">
+                        <td>
+                            <strong>{{ b.batch_name }}</strong>
+                            <small>#NY-{{ "%04d"|format(b.id) }}</small>
+                        </td>
+                        <td>{{ b.variety }}</td>
+                        <td>{{ "%.1f"|format(b.input_weight) }} kg</td>
+                        <td>{{ "%.1f"|format(b.whole_kernels) }} kg</td>
+                        <td>{{ "%.1f"|format(b.broken_kernels) }} kg</td>
+                        <td><span class="pill">{{ "%.1f"|format(b.recovery) }}%</span></td>
+                        <td><strong>&#8377;{{ "{:,.0f}".format(row_val) }}</strong></td>
+                        <td>{{ b.created_at }}</td>
+                        <td><a href="{{ url_for('batch_detail', batch_id=b.id) }}">View &rarr;</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="muted">No processing records found. Click "+ Add batch" to create your first record.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const searchInput = document.getElementById('batchSearch');
+    const varietySelect = document.getElementById('varietyFilter');
+    const rows = document.querySelectorAll('#historyTable tbody tr');
+
+    function filterBatches() {
+        const query = searchInput.value.toLowerCase().trim();
+        const variety = varietySelect.value;
+
+        rows.forEach(row => {
+            const text = row.innerText.toLowerCase();
+            const rowVariety = row.getAttribute('data-variety');
+            const matchesText = text.includes(query);
+            const matchesVariety = (variety === 'all' || rowVariety === variety);
+            row.style.display = (matchesText && matchesVariety) ? '' : 'none';
+        });
+    }
+
+    if (searchInput && varietySelect) {
+        searchInput.addEventListener('input', filterBatches);
+        varietySelect.addEventListener('change', filterBatches);
+    }
+</script>
+{% endblock %}

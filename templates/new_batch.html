@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Add Batch | NutriYield AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">BATCH MANAGEMENT</div><h1>Add a new batch</h1><p class="muted">Enter the batch details and assumptions to generate a transparent processing estimate.</p></div>
+<form method="POST" enctype="multipart/form-data" class="form-layout">
+    <div class="panel form-panel">
+        <div class="section-title"><span class="step-number">01</span><div><h2>Raw groundnut details</h2><p>Information about the incoming batch</p></div></div>
+        <div class="field-grid">
+            <label class="field full"><span>Batch name / ID</span><input name="batch_name" placeholder="e.g. Groundnut Batch 001" required></label>
+            <label class="field"><span>Groundnut variety</span><select name="variety"><option>Spanish</option><option>Virginia</option><option>Runner</option><option>Other / Unknown</option></select></label>
+            <label class="field"><span>Raw input weight (kg)</span><input type="number" name="input_weight" min="0.1" step="0.1" placeholder="100" required></label>
+            <label class="field"><span>Moisture level (%)</span><input type="number" name="moisture" min="0" max="100" step="0.1" placeholder="8" value="8" required></label>
+        </div>
+        <div class="section-title separated"><span class="step-number">02</span><div><h2>Processing assumptions</h2><p>For this prototype, enter assumed percentages. Replace these with measured data and trained model outputs in later phases.</p></div></div>
+        <div class="field-grid">
+            <label class="field"><span>Expected kernel recovery (%)</span><input type="number" name="shelling_rate" min="0" max="100" step="0.1" value="75" required><small>Whole kernels + broken kernels as a percentage of input.</small></label>
+            <label class="field"><span>Broken share of kernels (%)</span><input type="number" name="broken_share" min="0" max="100" step="0.1" value="13.3" required><small>Share of total kernel output that is broken.</small></label>
+            <label class="field"><span>Other material / residual (%)</span><input type="number" name="residual_rate" min="0" max="100" step="0.1" value="2" required><small>Unclassified remainder; not automatically physical waste.</small></label>
+        </div>
+        <div class="section-title separated"><span class="step-number">03</span><div><h2>Kernel image (optional)</h2><p>Save an image with this batch for future computer-vision integration.</p></div></div>
+        <label class="upload-box" for="kernel_image"><span class="upload-symbol">↑</span><strong>Choose a groundnut image</strong><small>PNG, JPG, JPEG or WEBP · Maximum 5 MB</small><input type="file" id="kernel_image" name="kernel_image" accept=".png,.jpg,.jpeg,.webp"></label>
+        <div id="file-name" class="file-name"></div>
+        <div class="form-actions"><a class="button secondary" href="{{ url_for('dashboard') }}">Cancel</a><button class="button primary" type="submit">Calculate & save batch →</button></div>
+    </div>
+    <aside class="side-info"><div class="info-card"><div class="info-symbol">✦</div><h3>How the estimate works</h3><p>The prototype calculates kernel output from the recovery and broken-share assumptions you enter.</p><ul><li>Whole kernels = total kernels − broken kernels</li><li>Broken kernels = total kernels × broken share</li><li>Shells = input − kernels − residual</li></ul></div><div class="info-card pale"><strong>Research note</strong><p>These calculations are not a trained AI model. The next development phase will replace the assumed recovery value with a model trained and evaluated on documented data.</p></div></aside>
+</form>
+{% endblock %}
+{% block scripts %}<script>
+document.getElementById('kernel_image').addEventListener('change', function(){document.getElementById('file-name').textContent=this.files.length ? 'Selected: '+this.files[0].name : '';});
+</script>{% endblock %}

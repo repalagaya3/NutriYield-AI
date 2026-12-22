@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | NutriYield AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <div class="eyebrow">OVERVIEW</div>
+        <h1>Good work starts with better insights.</h1>
+        <p class="muted">Monitor groundnut batches, estimated kernel recovery, and live MobileNetV2 image grading records.</p>
+    </div>
+    <div>
+        <a class="btn btn-primary" href="{{ url_for('new_batch') }}">+ Add new batch</a>
+    </div>
+</div>
+
+<div class="notice-banner">
+    <div style="color:#1b6b43; font-size:1.1rem; line-height:1.2;">&#10022;</div>
+    <div>
+        <strong>Hybrid Intelligence Active</strong>
+        <p>Batch yield metrics combine user-entered shelling parameters with trained MobileNetV2 computer vision grading (92.86% test accuracy).</p>
+    </div>
+</div>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Total batches</span>
+            <span class="kpi-icon">&#9776;</span>
+        </div>
+        <div class="kpi-value">{{ stats.count }}</div>
+        <div class="kpi-sub">Saved processing records</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Total raw input</span>
+            <span class="kpi-icon" style="background:#e8effd; color:#2b59c3;">&#9673;</span>
+        </div>
+        <div class="kpi-value">{{ "%.1f"|format(stats.total_input) }} <small>kg</small></div>
+        <div class="kpi-sub">Across saved batches</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Average recovery</span>
+            <span class="kpi-icon" style="background:#fef3e2; color:#c26d18;">&#8599;</span>
+        </div>
+        <div class="kpi-value">{{ "%.1f"|format(stats.avg_recovery) }}<small>%</small></div>
+        <div class="kpi-sub">Kernel recovery rate</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">AI samples graded</span>
+            <span class="kpi-icon" style="background:#f3e8ff; color:#7e22ce;">&#129302;</span>
+        </div>
+        <div class="kpi-value">{{ ai_stats.total_scans }}</div>
+        <div class="kpi-sub">Avg confidence: {{ "%.1f"|format(ai_stats.avg_confidence) }}%</div>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h2>Batch recovery overview</h2>
+                <p class="muted">Estimated recovery for your latest batches</p>
+            </div>
+            <span class="pill">LATEST RECORDS</span>
+        </div>
+
+        {% if batches %}
+            <div style="height: 250px; position: relative;">
+                <canvas id="recoveryChart"></canvas>
+            </div>
+        {% else %}
+            <div style="text-align:center; padding: 3rem 1rem;">
+                <div style="font-size:1.5rem; color:#64746c; margin-bottom:0.5rem;">&#9776;</div>
+                <strong>No batch data yet</strong>
+                <p class="muted" style="margin: 0.25rem 0 1rem;">Add your first batch to see the analytics chart.</p>
+                <a class="btn btn-secondary" href="{{ url_for('new_batch') }}">Create first batch</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h2>Quick actions</h2>
+                <p class="muted">Continue building your workspace</p>
+            </div>
+        </div>
+
+        <div class="qa-list">
+            <a class="qa-item" href="{{ url_for('ai_analysis') }}">
+                <span class="qa-icon">&#129302;</span>
+                <span class="qa-text">
+                    <strong>AI image grading</strong>
+                    <small>Classify kernel quality grade</small>
+                </span>
+                <span class="qa-arrow">&rarr;</span>
+            </a>
+
+            <a class="qa-item" href="{{ url_for('new_batch') }}">
+                <span class="qa-icon">&#43;</span>
+                <span class="qa-text">
+                    <strong>Record a batch</strong>
+                    <small>Enter groundnut input details</small>
+                </span>
+                <span class="qa-arrow">&rarr;</span>
+            </a>
+
+            <a class="qa-item" href="{{ url_for('batch_history') }}">
+                <span class="qa-icon">&#9776;</span>
+                <span class="qa-text">
+                    <strong>View batch history</strong>
+                    <small>Review saved records</small>
+                </span>
+                <span class="qa-arrow">&rarr;</span>
+            </a>
+
+            <a class="qa-item" href="{{ url_for('reports') }}">
+                <span class="qa-icon">&#9636;</span>
+                <span class="qa-text">
+                    <strong>Open reports</strong>
+                    <small>See overall processing totals</small>
+                </span>
+                <span class="qa-arrow">&rarr;</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h2>AI quality grade distribution</h2>
+                <p class="muted">Breakdown of classified groundnut samples (Grade 1 / 2 / 3)</p>
+            </div>
+            <span class="pill">MOBILENETV2</span>
+        </div>
+
+        {% if ai_stats.total_scans > 0 %}
+            <div style="height: 220px; position: relative;">
+                <canvas id="gradeChart"></canvas>
+            </div>
+        {% else %}
+            <div style="text-align:center; padding: 2.5rem 1rem;">
+                <p class="muted">No AI image scans recorded yet.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h2>Recent AI predictions</h2>
+                <p class="muted">Latest computer vision grade classifications</p>
+            </div>
+            <a href="{{ url_for('ai_analysis') }}">Open AI tool &rarr;</a>
+        </div>
+
+        {% if recent_ai %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>SAMPLE</th>
+                            <th>GRADE</th>
+                            <th>CONFIDENCE</th>
+                            <th>DATE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in recent_ai %}
+                        <tr>
+                            <td><strong>{{ item.sample_label }}</strong></td>
+                            <td>{{ item.predicted_class }}</td>
+                            <td>{{ "%.1f"|format(item.confidence) }}%</td>
+                            <td>{{ item.created_at }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="muted">No AI classifications saved yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h2>Recent batches</h2>
+            <p class="muted">Your latest saved processing records</p>
+        </div>
+        <a href="{{ url_for('batch_history') }}">View all &rarr;</a>
+    </div>
+
+    {% if batches %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>BATCH</th>
+                        <th>VARIETY</th>
+                        <th>RAW INPUT</th>
+                        <th>KERNEL RECOVERY</th>
+                        <th>DATE</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in batches %}
+                    <tr>
+                        <td>
+                            <strong>{{ b.batch_name }}</strong>
+                            <small>#NY-{{ "%04d"|format(b.id) }}</small>
+                        </td>
+                        <td>{{ b.variety }}</td>
+                        <td>{{ "%.1f"|format(b.input_weight) }} kg</td>
+                        <td>{{ "%.1f"|format(b.recovery) }}%</td>
+                        <td>{{ b.created_at }}</td>
+                        <td><a href="{{ url_for('batch_detail', batch_id=b.id) }}">Open &rarr;</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="muted">No batches recorded yet.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    {% if batches %}
+    const batchLabels = {{ batches|reverse|map(attribute='batch_name')|list|tojson }};
+    const batchRecoveries = {{ batches|reverse|map(attribute='recovery')|list|tojson }};
+    const recCtx = document.getElementById('recoveryChart').getContext('2d');
+    new Chart(recCtx, {
+        type: 'line',
+        data: {
+            labels: batchLabels,
+            datasets: [{
+                label: 'Kernel Recovery (%)',
+                data: batchRecoveries,
+                borderColor: '#1b6b43',
+                backgroundColor: 'rgba(27, 107, 67, 0.12)',
+                fill: true,
+                tension: 0.25,
+                pointRadius: 4,
+                pointBackgroundColor: '#1b6b43'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: { callback: val => val + '%' }
+                }
+            }
+        }
+    });
+    {% endif %}
+
+    {% if ai_stats.total_scans > 0 %}
+    const gradeCtx = document.getElementById('gradeChart').getContext('2d');
+    new Chart(gradeCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Grade 1 (Premium)', 'Grade 2 (Standard)', 'Grade 3 (Small)'],
+            datasets: [{
+                label: 'Samples',
+                data: [{{ ai_stats.grade1_count }}, {{ ai_stats.grade2_count }}, {{ ai_stats.grade3_count }}],
+                backgroundColor: ['#1b6b43', '#d97706', '#dc2626'],
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, ticks: { stepSize: 1 } }
+            }
+        }
+    });
+    {% endif %}
+</script>
+{% endblock %}

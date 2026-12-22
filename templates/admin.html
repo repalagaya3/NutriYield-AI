@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Admin Console | NutriYield AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <div class="eyebrow">SYSTEM ADMINISTRATION</div>
+        <h1>Admin console</h1>
+        <p class="muted">Read-only overview of registered operators and system-wide processing activity.</p>
+    </div>
+    <div>
+        <span class="pill">ROLE: ADMINISTRATOR</span>
+    </div>
+</div>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Registered operators</span>
+            <span class="kpi-icon">&#9787;</span>
+        </div>
+        <div class="kpi-value">{{ system_stats.total_users }}</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Global batches</span>
+            <span class="kpi-icon" style="background:#e8effd; color:#2b59c3;">&#9776;</span>
+        </div>
+        <div class="kpi-value">{{ system_stats.total_batches }}</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Total processed</span>
+            <span class="kpi-icon" style="background:#f3e8ff; color:#7e22ce;">&#9673;</span>
+        </div>
+        <div class="kpi-value">{{ "%.1f"|format(system_stats.total_tonnage) }} <small>kg</small></div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">AI vision scans</span>
+            <span class="kpi-icon" style="background:#fef3e2; color:#c26d18;">&#9672;</span>
+        </div>
+        <div class="kpi-value">{{ system_stats.total_scans }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h2>Registered operators</h2>
+            <p class="muted">Operator accounts and their recorded workload</p>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>NAME</th>
+                    <th>EMAIL</th>
+                    <th>ROLE</th>
+                    <th>BATCHES</th>
+                    <th>AI SCANS</th>
+                    <th>JOINED</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>#{{ u.id }}</td>
+                    <td><strong>{{ u.full_name }}</strong></td>
+                    <td>{{ u.email }}</td>
+                    <td><span class="pill">Operator</span></td>
+                    <td>{{ u.batch_count }}</td>
+                    <td>{{ u.scan_count }}</td>
+                    <td>{{ u.created_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h2>Global batch activity</h2>
+            <p class="muted">Latest 10 processing batches logged across all operators</p>
+        </div>
+    </div>
+
+    {% if recent_batches %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>BATCH</th>
+                        <th>OPERATOR</th>
+                        <th>VARIETY</th>
+                        <th>INPUT WEIGHT</th>
+                        <th>RECOVERY</th>
+                        <th>CREATED AT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in recent_batches %}
+                    <tr>
+                        <td><strong>{{ b.batch_name }}</strong></td>
+                        <td>{{ b.operator_name or "Unknown" }}</td>
+                        <td>{{ b.variety }}</td>
+                        <td>{{ "%.1f"|format(b.input_weight) }} kg</td>
+                        <td><span class="pill">{{ "%.1f"|format(b.recovery) }}%</span></td>
+                        <td>{{ b.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="muted">No batches recorded across the system yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

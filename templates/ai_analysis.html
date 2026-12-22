@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}AI Image Analysis | NutriYield AI{% endblock %}
+
+{% block content %}
+<div class="page-heading split-heading">
+  <div>
+    <div class="eyebrow">COMPUTER VISION QUALITY GRADING</div>
+    <h1>AI Groundnut Image Analysis</h1>
+    <p class="muted">Upload a groundnut kernel sample image to classify grade quality using our trained MobileNetV2 model (92.86% test accuracy).</p>
+  </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+  <!-- Upload Card -->
+  <div class="card" style="padding: 1.5rem; background: #fff; border-radius: 12px; border: 1px solid #e2e8f0;">
+    <h3 style="margin-top: 0;">1. Upload Kernel Sample</h3>
+    <form method="POST" action="{{ url_for('ai_analysis') }}" enctype="multipart/form-data">
+      <div style="margin-bottom: 1rem;">
+        <label for="sample_label" style="display: block; font-weight: 600; margin-bottom: 0.4rem;">Sample / Lot Label (Optional)</label>
+        <input type="text" id="sample_label" name="sample_label" placeholder="e.g., Lot #14 - Bold Variety"
+               style="width: 100%; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 8px;">
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <label for="groundnut_image" style="display: block; font-weight: 600; margin-bottom: 0.4rem;">Groundnut Image (JPG, PNG, WEBP)</label>
+        <input type="file" id="groundnut_image" name="groundnut_image" accept=".jpg,.jpeg,.png,.webp" required
+               style="width: 100%; padding: 0.5rem; border: 1px dashed #94a3b8; border-radius: 8px;">
+      </div>
+
+      <button type="submit" class="button" style="width: 100%; padding: 0.75rem; font-weight: 600; cursor: pointer;">
+        Run AI Grade Classification
+      </button>
+    </form>
+  </div>
+
+  <!-- Prediction Result Card -->
+  <div class="card" style="padding: 1.5rem; background: #fff; border-radius: 12px; border: 1px solid #e2e8f0;">
+    <h3 style="margin-top: 0;">2. AI Grading Result</h3>
+    {% if result %}
+      <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem;">
+        <img src="{{ url_for('uploaded_file', filename=result.image_filename) }}" alt="Uploaded Groundnut Sample"
+             style="width: 110px; height: 110px; object-fit: cover; border-radius: 10px; border: 1px solid #cbd5e1;">
+        <div>
+          <span style="display: inline-block; padding: 0.25rem 0.75rem; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
+                       background: {% if result.predicted_class == 'Grade1' %}#dcfce7; color: #166534{% elif result.predicted_class == 'Grade2' %}#fef9c3; color: #854d0e{% else %}#fee2e2; color: #991b1b{% endif %};">
+            {{ result.predicted_class }} &bull; {{ result.confidence }}% Confidence
+          </span>
+          <h4 style="margin: 0.5rem 0 0.25rem;">{{ result.label }}</h4>
+          <p class="muted" style="margin: 0; font-size: 0.88rem;">Expected Kernel Weight: <strong>{{ result.weight_range }}</strong></p>
+        </div>
+      </div>
+
+      <p style="font-size: 0.92rem; color: #334155; background: #f8fafc; padding: 0.75rem; border-radius: 8px;">
+        {{ result.quality_note }}
+      </p>
+
+      <div style="margin-top: 1rem;">
+        <strong style="font-size: 0.85rem; color: #475569;">Class Probability Breakdown:</strong>
+        {% for grade, prob in result.probabilities.items() %}
+          <div style="margin-top: 0.45rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+              <span>{{ grade }}</span>
+              <span><strong>{{ prob }}%</strong></span>
+            </div>
+            <div style="height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
+              <div style="width: {{ prob }}%; height: 100%; background: {% if grade == result.predicted_class %}#16a34a{% else %}#94a3b8{% endif %};"></div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted" style="margin-top: 1rem;">No image analyzed yet. Upload a groundnut kernel sample on the left to view predicted grade, confidence score, and probability breakdown.</p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Analysis History Table (Day 19) -->
+<div class="card" style="padding: 1.5rem; background: #fff; border-radius: 12px; border: 1px solid #e2e8f0;">
+  <h3 style="margin-top: 0;">Recent AI Image Analysis History</h3>
+  {% if history %}
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem;">
+        <thead>
+          <tr style="border-bottom: 2px solid #e2e8f0; color: #475569;">
+            <th style="padding: 0.65rem;">Preview</th>
+            <th style="padding: 0.65rem;">Sample Label</th>
+            <th style="padding: 0.65rem;">Predicted Grade</th>
+            <th style="padding: 0.65rem;">Confidence</th>
+            <th style="padding: 0.65rem;">Analyzed At</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in history %}
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 0.65rem;">
+                <img src="{{ url_for('uploaded_file', filename=item.image_filename) }}" alt="Sample"
+                     style="width: 48px; height: 48px; object-fit: cover; border-radius: 6px;">
+              </td>
+              <td style="padding: 0.65rem;">{{ item.sample_label or 'Standalone Sample' }}</td>
+              <td style="padding: 0.65rem;"><strong>{{ item.predicted_class }}</strong></td>
+              <td style="padding: 0.65rem;">{{ item.confidence }}%</td>
+              <td style="padding: 0.65rem;" class="muted">{{ item.created_at }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="muted">No AI analyses recorded yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
